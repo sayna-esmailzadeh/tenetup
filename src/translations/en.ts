@@ -12,6 +12,7 @@ export const dictionary = {
 
     cpu_required: "CPU count is required",
 
+    band_width_required: "Bandwidth is required",
     band_width_invalid:
       "Bandwidth must be -1 or greater than 1 (zero or one is not allowed)",
 
