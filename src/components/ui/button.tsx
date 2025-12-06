@@ -9,7 +9,7 @@ export interface ButtonProps
   innerClassName?: string;
   fullWidth?: boolean;
   size?: "xs" | "sm" | "md" | "lg" | "xl";
-  variant?: "default";
+  variant?: "default" | "default-outlined";
 }
 
 const sizeClasses = {
@@ -22,6 +22,8 @@ const sizeClasses = {
 
 const variantClasses = {
   default: "bg-black text-white hover:bg-neutral-900",
+  "default-outlined":
+    "bg-white border border-black text-black hover:bg-neutral-900",
 };
 
 export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(

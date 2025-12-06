@@ -14,5 +14,8 @@ export const dictionary = {
 
     band_width_invalid:
       "Bandwidth must be -1 or greater than 1 (zero or one is not allowed)",
+
+    field_required: "Required",
   },
+  not_found_item: "Not Found Item",
 };

@@ -1,18 +1,16 @@
 "use client";
 
 import {
-  servicesSchema,
   ServiceType,
+  ServiceCreateType,
 } from "@/components/validation/services.schema";
 import { createContext, useContext, useState } from "react";
-import { z } from "zod";
-
-type Service = z.infer<typeof servicesSchema>;
 
 type ServiceContextType = {
   services: ServiceType[];
-  createService: (data: Service) => void;
+  createService: (data: ServiceCreateType) => void;
   deleteService: (id: number) => void;
+  updateService: (data: ServiceType) => void;
 };
 
 const ServiceContext = createContext<ServiceContextType | null>(null);
@@ -20,7 +18,7 @@ const ServiceContext = createContext<ServiceContextType | null>(null);
 export function ServiceProvider({ children }: { children: React.ReactNode }) {
   const [services, setServices] = useState<ServiceType[]>([]);
 
-  const createService = (data: Service) => {
+  const createService = (data: ServiceCreateType) => {
     setServices((prev) => [...prev, { ...data, _id: Date.now() }]);
   };
 
@@ -28,8 +26,16 @@ export function ServiceProvider({ children }: { children: React.ReactNode }) {
     setServices((prev) => prev.filter((item) => item._id !== id));
   };
 
+  const updateService = (data: ServiceType) => {
+    setServices((prev) =>
+      prev.map((item) => (item._id === data._id ? { ...item, ...data } : item))
+    );
+  };
+
   return (
-    <ServiceContext.Provider value={{ services, createService, deleteService }}>
+    <ServiceContext.Provider
+      value={{ services, createService, deleteService, updateService }}
+    >
       {children}
     </ServiceContext.Provider>
   );

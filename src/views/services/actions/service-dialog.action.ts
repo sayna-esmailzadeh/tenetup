@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-export function useServiceDialogAction() {
+export function ServiceDialogAction() {
   const [open, setOpen] = useState<boolean>(false);
   const handleShowDialog = () => {
     setOpen(!open);

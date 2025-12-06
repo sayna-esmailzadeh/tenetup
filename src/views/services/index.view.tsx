@@ -1,7 +1,7 @@
 "use client";
 
-import { ServicesList } from "@/components";
-import { ServiceProvider } from "@/contexts/services.context";
+import { ServicesList } from "./_components/list";
+import { ServiceProvider } from "./contexts/services.context";
 
 export function ServicesListView() {
   return (

@@ -1,5 +1,5 @@
 import { BiInfoCircle } from "react-icons/bi";
-import { AddServiceBtn } from "./add-service-btn";
+import { AddService } from "./add-service";
 
 export function NoServicesData() {
   return (
@@ -11,7 +11,7 @@ export function NoServicesData() {
         <p>You haven’t created any services yet.</p>
         <p>Add a new service to get started</p>
         <div>
-          <AddServiceBtn />
+          <AddService />
         </div>
       </div>
     </div>
